@@ -127,12 +127,12 @@ function qrBoard(){
   var q=document.createElement("div");q.className="qrs";
   function mk(){q.innerHTML="";G.forEach(function(g,i){var d=document.createElement("div");d.className="qrc";d.style.setProperty("--g",g[2]);d.innerHTML="<b>"+g[1]+" Gruppe "+(i+1)+"</b><div class='qr'></div><span>"+g[0]+"</span>";q.append(d);
     try{new QRCode(d.querySelector(".qr"),{text:u.value.split("#")[0]+"#gruppe-"+(i+1),width:230,height:230,correctLevel:QRCode.CorrectLevel.L})}catch(e){d.querySelector(".qr").textContent="QR-Code nicht verfügbar"}})}
-  u.onchange=mk;w.append(q,u);app.append(w);mk()}
+  u.onchange=mk;w.append(q,u);app.append(w);mk();var f=document.createElement("p");f.innerHTML="<a href='#finale' style='display:inline-block;background:#c0392b;color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;font-size:1.3rem;text-decoration:none'>Alle Gruppen fertig? Weiter zum Finale 🔑</a>";app.append(f)}
 function start(){
   head("🎅","Der Schlüssel-Dieb","Der Weihnachtsmann hat den Schlüssel zum Geschenke-Lager verloren. Ein kleiner Dieb hat ihn versteckt! Knackt gemeinsam den Werkstatt-Tresor.","#c0392b");
   tasks(START,function(){reveal("<h2>🔓 Der Tresor ist offen!</h2><p>Darin liegt ein Zettel: Der Dieb hat sieben Buchstaben versteckt, für jede Gruppe einen. Zuerst sucht sich jedes Kind eine Detektivkarte aus: Kalle Kamel, Paula Panda oder Ida Igel. Dann löst jede Gruppe am Tablet vier Stationen und malt ein Rechenbild. Am Ende gibt es einen Buchstaben mit Platznummer. Zusammen ergeben alle den Namen des Diebes!</p><p class='tip'>Scannt jetzt den QR-Code eurer Gruppe von der Tafel.</p>","#c0392b");qrBoard()})}
 var ART="https://claude.ai/artifact/K5xd3aswNMgaQiUR2sM2R9";
-function BASE(){return /github\.io$/.test(location.hostname)?location.href.split("#")[0]:ART}
+function BASE(){return /github\.io$/.test(location.hostname)?location.href.split("#")[0]:"https://subbarizzi.github.io/weihnachtsraetsel/"}
 var AR=["Aussagesatz","Fragesatz","Aufforderungssatz"];
 [["Sterne","⭐"],["Kerzen","🕯️"],["Tannen","🎄"],["Schlitten","🛷"],["Geschenke","🎁"],["Lebkuchen","🍪"],["Glocken","🔔"]].forEach(function(n,i){G[i][0]=n[0];G[i][1]=n[1]});
 var S1=[["Der Nikolaus kommt heute Nacht.|0","Wer hat meinen Stiefel geputzt?|1","Stell deinen Stiefel vor die Tür!|2"],["Das Rentier zieht den Schlitten.|0","Wie viele Päckchen liegen im Sack?|1","Pack die Geschenke ein!|2"],["Wir backen heute Plätzchen.|0","Wo ist der Zuckerguss?|1","Rühre den Teig gut um!|2"],["Die Kerzen brennen hell.|0","Wann kommt der Weihnachtsmann?|1","Zünde die erste Kerze an!|2"],["Der Tannenbaum steht im Wohnzimmer.|0","Wer schmückt den Baum?|1","Hänge den Stern an die Spitze!|2"],["Der Igel schläft im Laub.|0","Was frisst die Meise im Winter?|1","Hänge ein Futterhaus auf!|2"],["Die Glocken läuten am Heiligen Abend.|0","Hörst du die Glocken?|1","Sing mit uns ein Lied!|2"]];

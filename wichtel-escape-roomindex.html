@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Der Schlüssel-Dieb – Weihnachts-Escape-Room Klasse 2</title>
+<meta name="claude:search" content="Digitaler Weihnachts-Escape-Room für die 2. Klasse. Erst löst die ganze Klasse gemeinsam an der Tafel einen Tresor, dann bearbeiten sieben Dreiergruppen per QR-Code am Tablet eigene Rätsel mit Rechnen bis 100, Wörtern und Sachunterricht. Jede Gruppe findet einen Buchstaben, im Finale ergeben alle das Lösungswort.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef5fb;--card:#fff;--tx:#1f2a44;--mu:#5a6785;--bd:#c9d8ea;--ok:#1e8449;--g:#c0392b;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a2e;--card:#1c2742;--tx:#f2f6ff;--mu:#a9b6d6;--bd:#34456e;--ok:#5fd194}}
+:root[data-theme="dark"]{--bg:#121a2e;--card:#1c2742;--tx:#f2f6ff;--mu:#a9b6d6;--bd:#34456e;--ok:#5fd194}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:1.15rem/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 14px 40px}
+.hd{border-radius:22px;padding:20px 22px;background:var(--g);color:#fff;margin-bottom:16px}
+.hd h1{margin:0;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1}
+.hd p{margin:8px 0 0;font-size:1.1rem}
+.card{background:var(--card);border:3px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
+.card.done{border-color:var(--ok)}
+.q{font-size:1.35rem;margin-bottom:12px}
+.q b{display:inline-block;min-width:2rem;height:2rem;line-height:2rem;text-align:center;border-radius:50%;background:var(--g);color:#fff;margin-right:8px}
+.row,.opts{display:flex;gap:10px;flex-wrap:wrap}
+input{font:inherit;font-size:1.4rem;padding:10px 12px;border-radius:12px;border:3px solid var(--bd);background:var(--bg);color:var(--tx);width:10rem;max-width:100%}
+button{font:inherit;font-weight:700;font-size:1.2rem;padding:10px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+input:focus-visible,button:focus-visible{outline:4px solid #f5b041;outline-offset:2px}
+.fb{min-height:1.5rem;margin-top:8px;font-weight:700}
+.card.done .fb{color:var(--ok)}
+.reveal{background:var(--card);border:4px solid var(--g);border-radius:22px;padding:22px;margin-top:18px;text-align:center}
+.letter{font-size:6rem;line-height:1;font-weight:900;color:var(--g);margin:6px 0}
+.reveal h2{margin:0 0 8px}
+.tip{color:var(--mu)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.slots label{display:flex;flex-direction:column;align-items:center;font-weight:700;color:var(--mu)}
+.slots input{width:3.6rem;text-align:center;text-transform:uppercase;font-size:2rem;padding:8px 4px}
+.qrs{display:grid;grid-template-columns:1fr;gap:14px}
+.qrc{background:#fff;color:#1f2a44;border:4px solid var(--g);border-radius:16px;padding:12px;text-align:center;break-inside:avoid}
+.qrc div.qr{display:flex;justify-content:center;margin:8px 0}
+.qrc{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t q" "s q";align-items:center;column-gap:20px;text-align:left}.qrc b{grid-area:t;align-self:end;font-size:1.7rem}.qrc span{grid-area:s;align-self:start;font-size:1.2rem}.qrc div.qr{grid-area:q;margin:0}.qrc b.x{display:none}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.url{width:100%;font-size:1rem}
+a{color:inherit}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#7fb0e8,transparent),radial-gradient(2px 2px at 90px 120px,#7fb0e8,transparent),radial-gradient(3px 3px at 160px 60px,#7fb0e8,transparent),radial-gradient(2px 2px at 60px 180px,#7fb0e8,transparent);background-size:200px 200px;animation:snow 9s linear infinite}
+@keyframes snow{to{background-position:-40px 200px}}
+main{position:relative;z-index:1;padding-bottom:200px}
+.hd{position:relative}
+.hd::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:12px;background:radial-gradient(circle 5px,#ffd23f 98%,transparent) 0 0/72px 12px repeat-x,radial-gradient(circle 5px,#e63946 98%,transparent) 24px 0/72px 12px repeat-x,radial-gradient(circle 5px,#4cc9f0 98%,transparent) 48px 0/72px 12px repeat-x;animation:tw 1.6s steps(2) infinite}
+@keyframes tw{50%{opacity:.35}}
+#santa{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:120px;z-index:5;pointer-events:none}
+body.big #santa{width:210px}
+body.nos #santa{display:none}
+#santa svg{width:100%;display:block;overflow:visible;transform-origin:50% 100%}
+.bub{position:absolute;right:100%;bottom:55%;width:210px;max-height:50vh;overflow:auto;background:#fff;color:#1f2a44;border:3px solid #c0392b;border-radius:16px;padding:8px 10px;margin-right:4px;font-size:1rem;font-weight:700;line-height:1.3;opacity:0;transition:opacity .3s}
+.bub.on{opacity:1}
+body.big .bub{width:320px;font-size:1.25rem}
+#snd{position:absolute;right:0;top:-34px;pointer-events:auto;font-size:1.1rem;padding:4px 10px}
+#santa svg.stolpern{animation:st 1.8s}
+@keyframes st{0%,100%{transform:none}25%{transform:translateX(-18px) rotate(-14deg)}45%{transform:translateX(10px) translateY(10px) rotate(24deg)}65%{transform:translateX(-4px) rotate(-8deg)}}
+#santa svg.sitzen{animation:si 2.2s}
+@keyframes si{0%,100%{transform:none}25%,75%{transform:translateY(22px) scaleY(.7)}}
+#santa svg.kopfstand{animation:kp 2.4s;transform-origin:50% 60%}
+@keyframes kp{0%,100%{transform:none}20%,80%{transform:rotate(180deg)}}
+#santa svg.huepfen{animation:hp 1.2s}
+@keyframes hp{0%,100%{transform:none}30%{transform:translateY(-34px)}60%{transform:translateY(-6px)}80%{transform:translateY(-20px)}}
+#santa svg.drehen{animation:dr 1.4s;transform-origin:50% 55%}
+@keyframes dr{to{transform:rotate(360deg)}}
+#santa svg.nein{animation:ne .6s}
+@keyframes ne{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#santa svg.winken .ar{animation:wk .5s 4;transform-box:fill-box;transform-origin:center top;transform:rotate(-140deg)}
+@keyframes wk{50%{transform:rotate(-110deg)}}
+@media(prefers-reduced-motion:reduce){#santa svg,#santa svg .ar,.hd::after,body::before{animation:none!important}}
+@media print{#santa,body::before{display:none}}
+@media print{.noprint{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="santa"><div class="bub" role="status"></div><button id="snd" aria-label="Ton an oder aus">🔊</button><svg viewBox="0 0 120 170" aria-hidden="true"><rect x="34" y="148" width="22" height="16" rx="6" fill="#222"/><rect x="64" y="148" width="22" height="16" rx="6" fill="#222"/><path d="M30 96Q26 150 36 150H84Q94 150 90 96Z" fill="#d62828"/><rect x="30" y="138" width="60" height="12" rx="6" fill="#fff"/><rect x="28" y="100" width="64" height="11" fill="#222"/><rect x="54" y="98" width="12" height="15" rx="2" fill="#f9c74f"/><ellipse cx="24" cy="104" rx="10" ry="24" fill="#d62828" transform="rotate(10 24 104)"/><circle cx="22" cy="128" r="9" fill="#fff"/><g class="ar"><ellipse cx="96" cy="104" rx="10" ry="24" fill="#d62828" transform="rotate(-10 96 104)"/><circle cx="98" cy="128" r="9" fill="#fff"/></g><circle cx="60" cy="58" r="24" fill="#f6c9a0"/><path d="M36 58Q36 100 60 104Q84 100 84 58Q72 72 60 70Q48 72 36 58Z" fill="#fff"/><ellipse cx="60" cy="68" rx="14" ry="6" fill="#fff"/><circle cx="60" cy="61" r="5" fill="#e58c8c"/><circle cx="51" cy="52" r="2.5" fill="#222"/><circle cx="69" cy="52" r="2.5" fill="#222"/><path d="M34 44Q60 -4 90 20Q86 30 86 44Z" fill="#d62828"/><rect x="32" y="38" width="56" height="13" rx="6" fill="#fff"/><circle cx="92" cy="20" r="8" fill="#fff"/></svg></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Aufgabe: [Frage, Antwort, Auswahl(optional)]
+var START=[
+["Der Weihnachtsmann hat 45 rote und 32 grüne Mützen. Dann gehen 23 Mützen verloren. Wie viele Mützen bleiben übrig?","54"],
+["Wie viele Verben (Tunwörter) stehen im Satz? <i>Die Rentiere ziehen den Schlitten und der Weihnachtsmann winkt.</i>","2"],
+["Ich denke mir eine Zahl. Wenn ich 25 addiere, erhalte ich 88. Welche Zahl denke ich mir?","63"],
+["Welche Zahl fehlt? 87 · 77 · 67 · __ · 47","57"],
+["Am 4. Dezember schneidet man Zweige, die zu Weihnachten blühen. Wie heißen sie?","Barbarazweige",["Tannenzweige","Barbarazweige","Weidenkätzchen"]]];
+// Gruppe: [Name, Emoji, Farbe, Buchstabe, Aufgaben]
+var G=[
+["Rechenwerkstatt","🧮","#c0392b","W",[["24 rote und 35 grüne Kugeln hängen am Baum. Wie viele sind es zusammen?","59"],["52 + 46 = ?","98"],["Der Bäcker hat 43 Plätzchen gebacken und backt noch 36 dazu. Wie viele sind es jetzt?","79"]]],
+["Minus-Werkstatt","⛄","#2874a6","I",[["68 − 25 = ?","43"],["Auf dem Tisch liegen 97 Nüsse. Die Kinder essen 36. Wie viele bleiben übrig?","61"],["79 − 48 = ?","31"]]],
+["Zahlen-Zauber","✨","#7d3c98","C",[["Welche Zahl fehlt? 50 · 60 · 70 · __","80"],["Welche Zahl fehlt? 2 · 4 · 6 · 8 · __","10"],["Welche Zahl steht direkt vor der 40?","39"]]],
+["Buchstaben-Salat","🔤","#b9770e","H",[["Ordne die Buchstaben zu einem Weihnachtswort: T S E R N","STERN"],["Ordne die Buchstaben: K E R Z E","KERZE"],["Ordne die Buchstaben: N A N T E","TANNE"]]],
+["Wörter-Werkstatt","📖","#1e8449","T",[["Welches Wort ist ein Nomen (Namenwort)?","Tannenbaum",["tanzen","Tannenbaum","schön"]],["Was reimt sich auf Stern?","gern",["gern","Baum","Licht"]],["Klatsche die Silben: Weihnachtsbaum. Wie viele Silben hat das Wort?","3"]]],
+["Winter-Forscher","🦔","#0e7c86","E",[["Welches Tier hält im Winter Winterschlaf?","Igel",["Igel","Reh","Fuchs"]],["Was wird aus Wasser, wenn es sehr kalt wird?","Eis",["Dampf","Eis","Saft"]],["Welcher Vogel bleibt im Winter da und kommt ans Futterhaus?","Meise",["Kuckuck","Meise","Storch"]]]],
+["Kaufladen und Kerzen","🕯️","#a93a6d","L",[["Ein Lebkuchenherz kostet 50 Cent, eine Zuckerstange 30 Cent. Wie viel kosten beide zusammen? (in Cent)","80"],["Wie viele Ecken hat ein Würfel, zum Beispiel ein Geschenkwürfel?","8"],["Der Adventskranz hat 4 Kerzen. 3 brennen schon. Wie viele fehlen noch?","1"]]]
+];
+var app=document.getElementById("app");
+var SA=[["stolpern","Hoppla! Fast gestolpert!"],["sitzen","Puh, ich setz mich kurz hin!"],["kopfstand","Kopfstand! Hohoho!"],["huepfen","Juhu, richtig!"],["drehen","Ich drehe mich vor Freude!"],["winken","Gut gemacht, Detektive!"]],sn=-1,snd=true,bt;
+function bub(t,speak){var b=document.querySelector("#santa .bub");b.textContent=t;b.classList.add("on");clearTimeout(bt);bt=setTimeout(function(){b.classList.remove("on")},2500+t.length*55);
+  if(speak&&snd&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[^A-Za-zÄÖÜäöüß0-9 .,!?:-]/g,""));u.lang="de-DE";u.pitch=.6;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}}
+function move(m){var v=document.querySelector("#santa svg");v.setAttribute("class","");void v.getBoundingClientRect();v.setAttribute("class",m);setTimeout(function(){v.setAttribute("class","")},2600)}
+function santaReact(){var k;do{k=Math.floor(Math.random()*SA.length)}while(k===sn);sn=k;move(SA[k][0]);bub(SA[k][1])}
+document.getElementById("snd").onclick=function(){snd=!snd;this.textContent=snd?"🔊":"🔇";if(!snd&&window.speechSynthesis)speechSynthesis.cancel()};
+function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
+function head(emo,t,sub,col){var d=document.createElement("div");d.className="hd";d.style.setProperty("--g",col);d.innerHTML="<h1>"+emo+" "+t+"</h1><p>"+sub+"</p>";app.append(d);app.style.setProperty("--g",col)}
+function tasks(list,onDone){
+  var n=0,box=document.createElement("div");
+  list.forEach(function(t,i){
+    var c=document.createElement("div");c.className="card";
+    c.innerHTML='<div class="q"><b>'+(i+1)+"</b>"+t[0]+"</div>";
+    var fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");
+    function ok(){c.classList.add("done");fb.textContent="✅ Richtig!";santaReact();c.querySelectorAll("input,button").forEach(function(x){x.disabled=true});if(++n===list.length)onDone()}
+    function bad(){fb.textContent="🤔 Fast! Versucht es noch einmal.";move("nein");bub("Hmm, nicht ganz. Noch mal!")}
+    var r=document.createElement("div");
+    if(t[2]){r.className="opts";t[2].forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){norm(o)===norm(t[1])?ok():bad()};r.append(b)})}
+    else{r.className="row";var inp=document.createElement("input");inp.autocomplete="off";inp.setAttribute("aria-label","Antwort");var b=document.createElement("button");b.textContent="Prüfen";
+      var go=function(){norm(inp.value)===norm(t[1])?ok():bad()};b.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter")go()};r.append(inp,b)}
+    c.append(r,fb);box.append(c)});
+  app.append(box)}
+function reveal(html,col){var d=document.createElement("div");d.className="reveal";d.style.setProperty("--g",col);d.innerHTML=html;app.append(d);d.scrollIntoView({behavior:"smooth",block:"center"});move("huepfen");bub(d.textContent,true)}
+function qrBoard(){
+  var w=document.createElement("div");w.className="card";w.innerHTML="<h2 style='margin:0 0 6px'>Eure QR-Codes</h2><p class='tip'>Jede Gruppe scannt ihren Code mit dem Tablet. Stimmt die Adresse nicht, fügt unten den Link zu dieser Seite ein.</p>";
+  var u=document.createElement("input");u.className="url";u.value=ART;u.setAttribute("aria-label","Adresse der Seite");
+  var q=document.createElement("div");q.className="qrs";
+  function mk(){q.innerHTML="";G.forEach(function(g,i){var d=document.createElement("div");d.className="qrc";d.style.setProperty("--g",g[2]);d.innerHTML="<b>"+g[1]+" Gruppe "+(i+1)+"</b><div class='qr'></div><span>"+g[0]+"</span>";q.append(d);
+    try{new QRCode(d.querySelector(".qr"),{text:u.value.split("#")[0]+"#gruppe-"+(i+1),width:230,height:230,correctLevel:QRCode.CorrectLevel.L})}catch(e){d.querySelector(".qr").textContent="QR-Code nicht verfügbar"}})}
+  u.onchange=mk;w.append(q,u);app.append(w);mk()}
+function start(){
+  head("🎅","Der Schlüssel-Dieb","Der Weihnachtsmann hat den Schlüssel zum Geschenke-Lager verloren. Ein kleiner Dieb hat ihn versteckt! Knackt gemeinsam den Werkstatt-Tresor.","#c0392b");
+  tasks(START,function(){reveal("<h2>🔓 Der Tresor ist offen!</h2><p>Darin liegt ein Zettel: Der Dieb hat sieben Buchstaben versteckt, für jede Gruppe einen. Zuerst sucht sich jedes Kind eine Detektivkarte aus: Kalle Kamel, Paula Panda oder Ida Igel. Dann löst jede Gruppe am Tablet vier Stationen und malt ein Rechenbild. Am Ende gibt es einen Buchstaben mit Platznummer. Zusammen ergeben alle den Namen des Diebes!</p><p class='tip'>Scannt jetzt den QR-Code eurer Gruppe von der Tafel.</p>","#c0392b");qrBoard()})}
+var ART="https://claude.ai/artifact/K5xd3aswNMgaQiUR2sM2R9";
+var AR=["Aussagesatz","Fragesatz","Aufforderungssatz"];
+[["Sterne","⭐"],["Kerzen","🕯️"],["Tannen","🎄"],["Schlitten","🛷"],["Geschenke","🎁"],["Lebkuchen","🍪"],["Glocken","🔔"]].forEach(function(n,i){G[i][0]=n[0];G[i][1]=n[1]});
+var S1=[["Der Nikolaus kommt heute Nacht.|0","Wer hat meinen Stiefel geputzt?|1","Stell deinen Stiefel vor die Tür!|2"],["Das Rentier zieht den Schlitten.|0","Wie viele Päckchen liegen im Sack?|1","Pack die Geschenke ein!|2"],["Wir backen heute Plätzchen.|0","Wo ist der Zuckerguss?|1","Rühre den Teig gut um!|2"],["Die Kerzen brennen hell.|0","Wann kommt der Weihnachtsmann?|1","Zünde die erste Kerze an!|2"],["Der Tannenbaum steht im Wohnzimmer.|0","Wer schmückt den Baum?|1","Hänge den Stern an die Spitze!|2"],["Der Igel schläft im Laub.|0","Was frisst die Meise im Winter?|1","Hänge ein Futterhaus auf!|2"],["Die Glocken läuten am Heiligen Abend.|0","Hörst du die Glocken?|1","Sing mit uns ein Lied!|2"]];
+var NM=["Kugeln","Plätzchen","Nüsse","Sterne","Kerzen","Äpfel","Päckchen"],NUM=[[24,35,13],[31,46,25],[52,23,14],[40,38,26],[15,43,22],[61,27,35],[34,24,41]];
+var A=[["Wie viele Nomen (Namenwörter) stehen im Satz? <i>Der Nikolaus legt Nüsse und Äpfel in den Stiefel.</i>","4"],["Wie viele Verben (Tunwörter) stehen im Satz? <i>Die Kinder singen und tanzen im Schnee.</i>","2"],["Wie viele Nomen stehen im Satz? <i>Die Kinder backen Plätzchen für Oma und Opa.</i>","4"],["Wie viele Verben stehen im Satz? <i>Das Mädchen malt, bastelt, schreibt und backt.</i>","4"],["Wie viele Nomen stehen im Satz? <i>Auf dem Tisch stehen vier Kerzen und ein Teller.</i>","3"],["Wie viele Verben stehen im Satz? <i>Im Winter schläft der Igel, die Meise sucht Futter und ich beobachte sie.</i>","3"],["Wie viele Nomen stehen im Satz? <i>Der Weihnachtsmann hat einen Sack voller Geschenke und viele Mützen.</i>","4"]];
+var C=[["Wie viele Kerzen hat ein Adventskranz?","4"],["Am wievielten Dezember ist Nikolaustag?","6"],["Wie viele Beine hat eine Meise?","2"],["Wie viele Türchen hat ein Adventskalender meistens?","24"],["In der Hecke sitzen 3 Meisen und 2 Amseln. Wie viele Vögel sind das?","5"],["Wie viele Jahreszeiten gibt es? Der Igel schläft im Winter, der Fuchs bleibt wach.","4"],["Heiligabend ist am wievielten Dezember?","24"]];
+var S4=[["Welcher Artikel passt? ___ Kerze|die|der/die/das","Welches Wort ist ein Verb?|backen|Teig/backen/lecker","Was stellen Kinder am Nikolaustag vor die Tür?|Stiefel|Stiefel/Fahrrad/Eimer"],["Welcher Artikel passt? ___ Schlitten|der|der/die/das","Welches Wort ist ein Verb?|singen|Lied/laut/singen","Welcher Strauch hat rote Hagebutten?|Heckenrose|Heckenrose/Tanne/Tulpe"],["Welcher Artikel passt? ___ Geschenk|das|der/die/das","Was ist die Grundform von „er schläft“?|schlafen|schlafen/schläft/schlaf","Welches Tier schläft im Winter unter Laub in der Hecke?|Igel|Igel/Storch/Hase"],["Welcher Artikel passt? ___ Engel|der|der/die/das","Welches Wort ist ein Verb?|schmücken|Baum/schmücken/grün","Wie heißt der Abend vor dem 1. Weihnachtstag?|Heiligabend|Silvester/Heiligabend/Ostern"],["Welcher Artikel passt? ___ Stern|der|der/die/das","Welches Wort ist ein Verb?|leuchten|Licht/leuchten/hell","Warum ist eine Hecke im Winter wichtig für Tiere?|Schutz|Schutz/Lärm/Hitze"],["Welcher Artikel passt? ___ Tanne|die|der/die/das","Was ist die Grundform von „sie singt“?|singen|singen/singt/sang","Was gehört zum Adventskranz?|vier Kerzen|vier Kerzen/zehn Äpfel/ein Fahrrad"],["Welcher Artikel passt? ___ Glocke|die|der/die/das","Welches Wort ist ein Verb?|läuten|Glocke/läuten/laut","Wer bringt am Nikolaustag Geschenke?|Nikolaus|Nikolaus/Osterhase/Fuchs"]];
+function sol(i){var m=NUM[i];return "1: "+S1[i].map(function(x){return AR[+x.split("|")[1]]}).join(", ")+"<br>2: Kamel "+A[i][1]+", Panda "+(m[0]+m[1]-m[2])+", Igel "+C[i][1]+"<br>3: Buchstabe "+G[i][3]+"<br>4: "+S4[i].map(function(x){return x.split("|")[1]}).join(", ")}
+function group(i){
+  var g=G[i],m=NUM[i],r=i%3,s1=S1[i].slice(r).concat(S1[i].slice(0,r)).map(function(x){var p=x.split("|");return [p[0]+"<br>Welche Satzart ist das?",AR[+p[1]],AR]});
+  var st=[["Station 1: Satzarten-Check","Das ganze Team entscheidet gemeinsam.",s1],
+  ["Station 2: Das Dreier-Schloss","Jedes Kind löst die Aufgabe seiner Detektivkarte und schreibt die Zahl auf die Karte.",[["<b>🐪 Kalle Kamel (Deutsch)</b><br>"+A[i][0],A[i][1]],["<b>🐼 Paula Panda (Mathe)</b><br>"+m[0]+" "+NM[i]+" liegen unter dem Baum. Dann kommen "+m[1]+" dazu. Danach werden "+m[2]+" verschenkt. Wie viele sind noch da?",String(m[0]+m[1]-m[2])],["<b>🦔 Ida Igel (HSU)</b><br>"+C[i][0],C[i][1]]]],
+  ["Station 3: Mal-Rechen-Blatt","Holt das Blatt für Gruppe "+(i+1)+".",[["Rechnet alle Felder aus und malt alle Felder an, deren Ergebnis <b>größer als 50</b> ist. Teilt die Zeilen unter euch auf. Welcher Buchstabe wird sichtbar?",g[3]]]],
+  ["Station 4: Das Team-Rätsel","Beratet euch, dann tippt ihr zusammen.",S4[i].map(function(x){var p=x.split("|");return [p[0],p[1],p[2].split("/")]})]];
+  head(g[1],"Gruppe "+(i+1)+": "+g[0],"Jedes Kind hat seine Detektivkarte. Lest laut vor und prüft gemeinsam.",g[2]);
+  (function nx(k){
+    if(k===st.length){reveal("<h2>🎉 Geschafft!</h2><p>Euer Buchstabe ist</p><div class='letter'>"+g[3]+"</div><h2>Platz Nummer "+(i+1)+"</h2><p class='tip'>Schreibt beides auf einen Zettel und kommt damit zur Tafel. Noch nicht verraten, was es ergibt!</p>",g[2]);return}
+    var d=document.createElement("div");d.innerHTML="<h2 style='margin:18px 0 0'>"+st[k][0]+"</h2><p class='tip' style='margin:4px 0 0'>"+st[k][1]+"</p>";app.append(d);if(k)d.scrollIntoView({behavior:"smooth"});
+    tasks(st[k][2],function(){nx(k+1)})})(0)}
+function oldGroup(i){
+  var g=G[i];
+  head(g[1],"Gruppe "+(i+1)+": "+g[0],"Lest die Aufgaben laut vor. Jeder darf rechnen, aber alle prüfen gemeinsam.",g[2]);
+  tasks(g[4],function(){reveal("<h2>🎉 Geschafft!</h2><p>Euer Buchstabe ist</p><div class='letter'>"+g[3]+"</div><h2>Platz Nummer "+(i+1)+"</h2><p class='tip'>Schreibt beides auf einen Zettel und kommt damit zur Tafel. Noch nicht verraten, was es ergibt!</p>",g[2])})}
+function finale(){
+  head("🔑","Das große Finale","Jede Gruppe nennt ihren Buchstaben und den Platz. Tragt alle sieben Buchstaben an der richtigen Stelle ein.","#c0392b");
+  var box=document.createElement("div");box.className="card";
+  var s=document.createElement("div");s.className="slots";var ins=[];
+  for(var i=1;i<=7;i++){var l=document.createElement("label");l.textContent=i;var x=document.createElement("input");x.maxLength=1;x.autocomplete="off";x.setAttribute("aria-label","Platz "+i);
+    x.oninput=function(e){var nx=ins[ins.indexOf(e.target)+1];if(e.target.value&&nx)nx.focus()};ins.push(x);l.append(x);s.append(l)}
+  var b=document.createElement("button");b.textContent="Lösung prüfen";var fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");
+  b.onclick=function(){var w=ins.map(function(x){return x.value}).join("").toUpperCase();
+    if(w==="WICHTEL"){fb.textContent="";reveal("<h2>🎉 WICHTEL!</h2><p>Ho ho ho! Ihr seid die besten Detektive, die ich je getroffen habe! Der kleine Wichtel hat meinen Schlüssel nur versteckt, weil er so gern mitfeiern wollte. Er gibt den Schlüssel zurück, wenn ihr ihn findet. Eure Lehrerin hat einen letzten Hinweis, wo er liegt!</p><p><b>Frohe Weihnachten! 🎄</b></p>","#1e8449")}
+    else fb.textContent="🤔 Noch nicht ganz. Passt jeder Buchstabe zum richtigen Platz? Tipp: Der Dieb trägt eine rote Mütze und lebt in der Werkstatt."};
+  box.append(s,b,fb);app.append(box)}
+function teacher(){
+  head("🧑‍🏫","Lehrkraft-Seite","Nur für euch. Zeigt den Kindern diese Seite nicht.","#2c3e50");
+  var base=ART;
+  var c=document.createElement("div");c.className="card noprint";
+  c.innerHTML="<p><b>Ablauf (ca. 65 Minuten):</b> 1. Tafel: <a href='#start'>Start-Seite</a> gemeinsam lösen, Kinder wählen Detektivkarten (15 Min.). 2. QR-Codes verteilen: 4 Stationen am Tablet plus Mal-Rechen-Blatt, Bonuskarte für Schnelle (35 Min.). 3. Gruppen nennen Buchstabe und Platz, <a href='#finale'>Finale-Seite</a> an der Tafel, Urkunden (15 Min.).</p><p class='tip'>Die QR-Codes verweisen auf die Adresse unten. Wenn sie nicht stimmt, tragt hier den Link zu dieser Seite ein.</p>";
+  var u=document.createElement("input");u.className="url";u.value=base;u.setAttribute("aria-label","Adresse der Seite");u.onchange=function(){qr(u.value.split("#")[0])};c.append(u);app.append(c);
+  var q=document.createElement("div");q.className="qrs";app.append(q);
+  function qr(b){q.innerHTML="";G.forEach(function(g,i){var d=document.createElement("div");d.className="qrc";d.style.setProperty("--g",g[2]);d.innerHTML="<b>"+g[1]+" Gruppe "+(i+1)+"</b><div class='qr'></div><span>"+g[0]+"</span>";q.append(d);
+    try{new QRCode(d.querySelector(".qr"),{text:b+"#gruppe-"+(i+1),width:200,height:200,correctLevel:QRCode.CorrectLevel.L})}catch(e){d.querySelector(".qr").textContent="QR-Code nicht verfügbar"}})}
+  qr(base);
+  var t=document.createElement("div");t.className="card";
+  var h="<h2>Lösungen</h2><p>Lösungswort: <b>WICHTEL</b></p><table><tr><th>Gruppe</th><th>Antworten</th><th>Buchstabe</th></tr><tr><td>Start (Tafel)</td><td>"+START.map(function(x){return x[1]}).join(", ")+"</td><td>–</td></tr>";
+  G.forEach(function(g,i){h+="<tr><td>"+(i+1)+" "+g[0]+"</td><td>"+sol(i)+"</td><td>"+g[3]+" (Platz "+(i+1)+")</td></tr>"});
+  t.innerHTML=h+"</table><p class='tip'>Druckt die QR-Codes über Export → PDF aus.</p>";app.append(t)}
+function view(){
+  var h=(location.hash||"#start").slice(1),m=h.match(/^gruppe-([1-7])$/);
+  app.innerHTML="";app.style.removeProperty("--g");document.body.classList.toggle("big",h==="start"||h==="finale");document.body.classList.toggle("nos",h==="lehrer");move("winken");bub(h==="start"?"Hohoho! Mein Schlüssel ist weg. Helft ihr mir?":h==="finale"?"Wer hat meinen Schlüssel?":"Viel Erfolg, Detektive!");
+  if(h==="lehrer")teacher();else if(h==="finale")finale();else if(m)group(+m[1]-1);else start();
+  window.scrollTo(0,0)}
+window.addEventListener("hashchange",view);view();
+</script>
+</body>
+</html>
